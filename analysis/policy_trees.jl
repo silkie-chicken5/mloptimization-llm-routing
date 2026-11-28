@@ -1,45 +1,41 @@
-"""Fit and tune our policy tree models, and compare results to the baseline models."""
+# Main experiment: for each lambda scenario in config.toml, fit the optimal and greedy policy trees
+# (tuned on val) and compare them on the test set with the best single model, the cheapest model
+# and the oracle.
+#
+# Writes to results/: comparison.csv, test_scores_by_scenario.csv, outcomes_by_method.csv,
+# routing_by_task.csv, test_picks.csv (used by bootstrap.py) and one tree diagram per scenario.
+#
+# Run from the repo root:  julia +1.11.6/IAI/3.2.2 analysis/policy_trees.jl
 
 # ------------------- Setup -------------------
-# run with julia +1.11.6/IAI/3.2.2 policy_trees.jl
 using CSV, DataFrames, TOML, Statistics, CategoricalArrays
 
-root = @__DIR__
-include(joinpath(root, "baselines.jl"))
+root = dirname(@__DIR__)
+include(joinpath(@__DIR__, "baselines.jl"))
 cfg = TOML.parsefile(joinpath(root, "config.toml"))
 
-# read in the data
-prompts = CSV.read(joinpath(root, "data", "processed", "prompts.csv"), DataFrame)
-pairs = CSV.read(joinpath(root, "data", "processed", "pairs.csv"), DataFrame;
-                 select = [:sample_id, :model, :quality, :cost, :wh, :carbon_cost])
+data = load_data(root)
+prompts, pairs, X, model_names = data.prompts, data.pairs, data.X, data.model_names
+quality_of, dollars_of, carbon_of, wh_of = data.quality_of, data.dollars_of, data.carbon_of, data.wh_of
 
 # train/val/test masks
 splits = Dict(s => prompts.split .== s for s in ["train", "val", "test"])
 train, val = splits["train"], splits["val"]
-
-X = select(prompts, Not([:sample_id, :split])) # exclude id and split feat
-X.task = categorical(X.task)
-
-# Every (prompt, model) outcome as a prompts x models matrix, rows in prompts.csv order
-pairs.model_short = short_name.(pairs.model)
-model_names = sort(unique(pairs.model_short))
-quality_of = outcome_matrix(pairs, prompts.sample_id, :quality, model_names)
-dollars_of = outcome_matrix(pairs, prompts.sample_id, :cost, model_names)
-carbon_of  = outcome_matrix(pairs, prompts.sample_id, :carbon_cost, model_names)
-wh_of      = outcome_matrix(pairs, prompts.sample_id, :wh, model_names)
 test_rows = findall(splits["test"])
-outcome_tables = DataFrame[]
-pick_tables = DataFrame[] #for bootstrapping
+
+# Filled in scenario by scenario, then stacked and written out at the end
+outcome_tables = DataFrame[]   # quality, $ and CO2 of each method's test picks
+pick_tables = DataFrame[]      # every method's test picks, for bootstrap.py
 routing_tables = DataFrame[]   # share of test prompts each tree sends to each model, by task
 
-# BASELINE: cheapest model (only need to pick once/doesn't depend on lambda so pick outside of loop)
+# The cheapest model doesn't depend on lambda, so pick it once
 cheapest = cheapest_model(pairs, prompts.sample_id[train])
 println("cheapest model (train): ", cheapest)
 
 
 # ---------- Run every scenario ----------
 results = DataFrame()
-# order by total weight: quality_first, balanced, efficiency_first, carbon_first
+# Run scenarios in order of total weight (lambda_dollar + lambda_carbon), smallest first
 scenario_names = collect(keys(cfg["lambdas"]))
 scenarios = sort(scenario_names, by = name -> cfg["lambdas"][name]["dollar"] + cfg["lambdas"][name]["carbon"])
 
@@ -47,21 +43,19 @@ for scenario in scenarios
     lam = cfg["lambdas"][scenario]
     println("\n===== $scenario (lambda dollar = $(lam["dollar"]), carbon = $(lam["carbon"])) =====")
     rewards = CSV.read(joinpath(root, "data", "processed", "rewards_$scenario.csv"), DataFrame)
-    @assert prompts.sample_id == rewards.sample_id # check row order then drop id
+    @assert prompts.sample_id == rewards.sample_id   # rows must line up with X before we drop the id
     R = select(rewards, Not(:sample_id))
 
-    # MODEL
     println("optimal tree:")
     opt = tune_tree(X, R, train, val, cfg; localsearch = true)
 
-    # BASELINE: greedy uses optimal tree depth to compare the two
+    # The greedy tree gets the same depth as the optimal one, so the comparison is like for like
     println("greedy CART, depth fixed at $(opt.depth):")
     greedy = tune_tree(X, R, train, val, cfg; localsearch = false, depths = [opt.depth])
 
-    # BASELINE: best single model
     best_single = best_single_model(R[train, :])
 
-    # compute score per model (avg reward)
+    # Each method's mean reward on any set of rows
     methods = [
         ("optimal_tree", "", opt.depth, opt.minbucket, rows -> avg_reward(opt.lnr, X[rows, :], R[rows, :])),
         ("greedy_tree", "", greedy.depth, greedy.minbucket, rows -> avg_reward(greedy.lnr, X[rows, :], R[rows, :])),
@@ -98,7 +92,7 @@ for scenario in scenarios
         carbon_dollars = picked_mean(carbon_of, test_rows, picks, model_names)
         wh = picked_mean(wh_of, test_rows, picks, model_names)
 
-        # sanity check: these pieces must rebuild the test reward Julia already computed
+        # Sanity check: these pieces must add back up to the test reward computed above
         julia_test = only(results[(results.scenario .== scenario) .& (results.method .== method), :test])
         rebuilt = quality - lam["dollar"] * dollars - lam["carbon"] * carbon_dollars
         @assert abs(rebuilt - julia_test) < 1e-6 "picks for $method do not reproduce its test reward"
@@ -109,7 +103,7 @@ for scenario in scenarios
                                      sample_id = prompts.sample_id[test_rows], model = picks))
     end
 
-    # relative to the best single model (positive "saved" = cheaper / cleaner than best single)
+    # Compare with the best single model (positive "saved" = cheaper / cleaner than best single)
     base = only(eachrow(outcome_rows[outcome_rows.method .== "best_single", :]))
     outcome_rows.quality_retained = outcome_rows.quality ./ base.quality
     outcome_rows.dollars_saved_per_1k = base.dollars_per_1k .- outcome_rows.dollars_per_1k
@@ -130,13 +124,13 @@ for scenario in scenarios
         end
     end
 
-    # tree diagrams saved to files (optimal & greedy)
+    # Interactive tree diagrams you can open in a browser
     IAI.write_html(joinpath(root, "results", "tree_$scenario.html"), opt.lnr)
     IAI.write_html(joinpath(root, "results", "greedy_tree_$scenario.html"), greedy.lnr)
 end
 
-# "share of oracle gain captured": how much better each model gets
-# (tree − best single) / (oracle − best single)
+# Share of the oracle's gain each method captures over the best single model:
+# (method - best single) / (oracle - best single). 0 = no better than one model, 1 = as good as the oracle.
 transform!(groupby(results, :scenario),
     [:method, :test] => ((m, t) -> begin
         single, oracle = t[m .== "best_single"][1], t[m .== "oracle"][1]

@@ -27,34 +27,20 @@ carbon_first,difference: knn - best_single,0.0186,0.0049,0.0319
 carbon_first,share of oracle gain: optimal_tree,0.1307,0.0567,0.204
 carbon_first,share of oracle gain: greedy_tree,0.1349,0.0608,0.2078
 carbon_first,share of oracle gain: knn,0.1074,0.0308,0.1812
-carbon_realistic,reward: optimal_tree,0.5446,0.5194,0.5691
-carbon_realistic,reward: greedy_tree,0.5403,0.5142,0.5648
-carbon_realistic,reward: best_single,0.4917,0.4653,0.5175
-carbon_realistic,reward: knn,0.544,0.5183,0.5685
-carbon_realistic,reward: cheapest,0.2721,0.2462,0.2986
-carbon_realistic,reward: oracle,0.7415,0.7248,0.7583
-carbon_realistic,difference: optimal_tree - greedy_tree,0.0044,-0.0089,0.0184
-carbon_realistic,difference: optimal_tree - best_single,0.053,0.0336,0.0711
-carbon_realistic,difference: greedy_tree - best_single,0.0486,0.028,0.068
-carbon_realistic,difference: optimal_tree - knn,0.0007,-0.0137,0.0151
-carbon_realistic,difference: knn - best_single,0.0523,0.0331,0.0704
-carbon_realistic,share of oracle gain: optimal_tree,0.2121,0.1391,0.2784
-carbon_realistic,share of oracle gain: greedy_tree,0.1945,0.1161,0.265
-carbon_realistic,share of oracle gain: knn,0.2093,0.1353,0.274
-efficiency_first,reward: optimal_tree,0.3356,0.3087,0.3616
-efficiency_first,reward: greedy_tree,0.3332,0.3078,0.3593
-efficiency_first,reward: best_single,0.2364,0.2062,0.2642
-efficiency_first,reward: knn,0.3287,0.3019,0.3544
-efficiency_first,reward: cheapest,0.18,0.1533,0.2069
-efficiency_first,reward: oracle,0.5804,0.5625,0.5985
-efficiency_first,difference: optimal_tree - greedy_tree,0.0024,-0.0105,0.0153
-efficiency_first,difference: optimal_tree - best_single,0.0992,0.0694,0.1288
-efficiency_first,difference: greedy_tree - best_single,0.0968,0.0663,0.1261
-efficiency_first,difference: optimal_tree - knn,0.0069,-0.0078,0.0226
-efficiency_first,difference: knn - best_single,0.0923,0.0623,0.1229
-efficiency_first,share of oracle gain: optimal_tree,0.2884,0.2129,0.3594
-efficiency_first,share of oracle gain: greedy_tree,0.2814,0.2011,0.354
-efficiency_first,share of oracle gain: knn,0.2684,0.1876,0.3427
+monetary_efficiency_first,reward: optimal_tree,0.3356,0.3087,0.3616
+monetary_efficiency_first,reward: greedy_tree,0.3332,0.3078,0.3593
+monetary_efficiency_first,reward: best_single,0.2364,0.2062,0.2642
+monetary_efficiency_first,reward: knn,0.3287,0.3019,0.3544
+monetary_efficiency_first,reward: cheapest,0.18,0.1533,0.2069
+monetary_efficiency_first,reward: oracle,0.5804,0.5625,0.5985
+monetary_efficiency_first,difference: optimal_tree - greedy_tree,0.0024,-0.0105,0.0153
+monetary_efficiency_first,difference: optimal_tree - best_single,0.0992,0.0694,0.1288
+monetary_efficiency_first,difference: greedy_tree - best_single,0.0968,0.0663,0.1261
+monetary_efficiency_first,difference: optimal_tree - knn,0.0069,-0.0078,0.0226
+monetary_efficiency_first,difference: knn - best_single,0.0923,0.0623,0.1229
+monetary_efficiency_first,share of oracle gain: optimal_tree,0.2884,0.2129,0.3594
+monetary_efficiency_first,share of oracle gain: greedy_tree,0.2814,0.2011,0.354
+monetary_efficiency_first,share of oracle gain: knn,0.2684,0.1876,0.3427
 quality_first,reward: optimal_tree,0.6647,0.6395,0.691
 quality_first,reward: greedy_tree,0.6618,0.6367,0.687
 quality_first,reward: best_single,0.6679,0.6424,0.6927
@@ -69,3 +55,17 @@ quality_first,difference: knn - best_single,0.0094,-0.0025,0.0214
 quality_first,share of oracle gain: optimal_tree,-0.0186,-0.1292,0.0864
 quality_first,share of oracle gain: greedy_tree,-0.0359,-0.1641,0.0717
 quality_first,share of oracle gain: knn,0.0558,-0.0147,0.1224
+social_efficiency_first,reward: optimal_tree,0.5446,0.5194,0.5691
+social_efficiency_first,reward: greedy_tree,0.5403,0.5142,0.5648
+social_efficiency_first,reward: best_single,0.4917,0.4653,0.5175
+social_efficiency_first,reward: knn,0.544,0.5183,0.5685
+social_efficiency_first,reward: cheapest,0.2721,0.2462,0.2986
+social_efficiency_first,reward: oracle,0.7415,0.7248,0.7583
+social_efficiency_first,difference: optimal_tree - greedy_tree,0.0044,-0.0089,0.0184
+social_efficiency_first,difference: optimal_tree - best_single,0.053,0.0336,0.0711
+social_efficiency_first,difference: greedy_tree - best_single,0.0486,0.028,0.068
+social_efficiency_first,difference: optimal_tree - knn,0.0007,-0.0137,0.0151
+social_efficiency_first,difference: knn - best_single,0.0523,0.0331,0.0704
+social_efficiency_first,share of oracle gain: optimal_tree,0.2121,0.1391,0.2784
+social_efficiency_first,share of oracle gain: greedy_tree,0.1945,0.1161,0.265
+social_efficiency_first,share of oracle gain: knn,0.2093,0.1353,0.274

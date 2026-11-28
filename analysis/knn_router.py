@@ -8,7 +8,7 @@ Writes:
   results/knn_picks.csv    test picks, same format as test_picks.csv, so bootstrap.py can score them
   results/knn_summary.csv  chosen k and validation/test reward per scenario
 
-Run from the repo root after process_data.py:  python knn_router.py
+Run from the repo root after process_data.py:  python analysis/knn_router.py
 """
 import tomllib
 from pathlib import Path
@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]   # repo root (this file is in analysis/)
 PROCESSED = ROOT / "data" / "processed"
 RESULTS = ROOT / "results"
 K_GRID = [1, 5, 10, 25, 50, 100, 200, 400]

@@ -77,84 +77,45 @@ carbon_first,optimal_tree,kg_co2_per_1k,level,0.0086,0.0082,0.009
 carbon_first,optimal_tree,kg_co2_per_1k,% change vs always Yi-34B,-52.4847,-55.4984,-49.1646
 carbon_first,oracle,kg_co2_per_1k,level,0.0081,0.0075,0.0087
 carbon_first,oracle,kg_co2_per_1k,% change vs always Yi-34B,-55.275,-59.184,-51.1005
-carbon_realistic,always_yi,quality,level,0.6871,0.6618,0.7119
-carbon_realistic,best_single,quality,level,0.6871,0.6618,0.7119
-carbon_realistic,best_single,quality,% change vs always Yi-34B,0.0,0.0,0.0
-carbon_realistic,cheapest,quality,level,0.3196,0.2941,0.3459
-carbon_realistic,cheapest,quality,% change vs always Yi-34B,-53.4816,-57.3424,-49.4766
-carbon_realistic,greedy_tree,quality,level,0.6583,0.6325,0.6831
-carbon_realistic,greedy_tree,quality,% change vs always Yi-34B,-4.1925,-7.0172,-1.5062
-carbon_realistic,knn,quality,level,0.6653,0.6395,0.6896
-carbon_realistic,knn,quality,% change vs always Yi-34B,-3.1717,-5.8601,-0.6317
-carbon_realistic,optimal_tree,quality,level,0.6643,0.639,0.6889
-carbon_realistic,optimal_tree,quality,% change vs always Yi-34B,-3.3175,-6.0871,-0.7461
-carbon_realistic,oracle,quality,level,0.8379,0.8204,0.855
-carbon_realistic,oracle,quality,% change vs always Yi-34B,21.9468,18.3166,25.6971
-carbon_realistic,always_yi,dollars_per_1k,level,0.1917,0.1871,0.1962
-carbon_realistic,best_single,dollars_per_1k,level,0.1917,0.1871,0.1962
-carbon_realistic,best_single,dollars_per_1k,% change vs always Yi-34B,0.0,0.0,0.0
-carbon_realistic,cheapest,dollars_per_1k,level,0.0463,0.0446,0.0486
-carbon_realistic,cheapest,dollars_per_1k,% change vs always Yi-34B,-75.8426,-76.7453,-74.6361
-carbon_realistic,greedy_tree,dollars_per_1k,level,0.1161,0.1134,0.1189
-carbon_realistic,greedy_tree,dollars_per_1k,% change vs always Yi-34B,-39.4441,-40.7355,-38.1848
-carbon_realistic,knn,dollars_per_1k,level,0.1186,0.1156,0.1217
-carbon_realistic,knn,dollars_per_1k,% change vs always Yi-34B,-38.1319,-39.4587,-36.7971
-carbon_realistic,optimal_tree,dollars_per_1k,level,0.1178,0.1152,0.1204
-carbon_realistic,optimal_tree,dollars_per_1k,% change vs always Yi-34B,-38.5653,-39.8594,-37.3949
-carbon_realistic,oracle,dollars_per_1k,level,0.0884,0.0846,0.0926
-carbon_realistic,oracle,dollars_per_1k,% change vs always Yi-34B,-53.8658,-56.0048,-51.7981
-carbon_realistic,always_yi,kg_co2_per_1k,level,0.0181,0.017,0.0192
-carbon_realistic,best_single,kg_co2_per_1k,level,0.0181,0.017,0.0192
-carbon_realistic,best_single,kg_co2_per_1k,% change vs always Yi-34B,0.0,0.0,0.0
-carbon_realistic,cheapest,kg_co2_per_1k,level,0.006,0.0052,0.007
-carbon_realistic,cheapest,kg_co2_per_1k,% change vs always Yi-34B,-66.8685,-71.2495,-60.798
-carbon_realistic,greedy_tree,kg_co2_per_1k,level,0.0095,0.0092,0.0098
-carbon_realistic,greedy_tree,kg_co2_per_1k,% change vs always Yi-34B,-47.4841,-50.7098,-44.0728
-carbon_realistic,knn,kg_co2_per_1k,level,0.0133,0.0092,0.0185
-carbon_realistic,knn,kg_co2_per_1k,% change vs always Yi-34B,-26.3131,-48.2654,1.6884
-carbon_realistic,optimal_tree,kg_co2_per_1k,level,0.0092,0.0089,0.0095
-carbon_realistic,optimal_tree,kg_co2_per_1k,% change vs always Yi-34B,-49.1596,-52.2884,-45.8158
-carbon_realistic,oracle,kg_co2_per_1k,level,0.0385,0.0284,0.0497
-carbon_realistic,oracle,kg_co2_per_1k,% change vs always Yi-34B,112.7836,56.8102,175.993
-efficiency_first,always_yi,quality,level,0.6871,0.6618,0.7119
-efficiency_first,best_single,quality,level,0.4589,0.4296,0.4865
-efficiency_first,best_single,quality,% change vs always Yi-34B,-33.2118,-37.1622,-29.4092
-efficiency_first,cheapest,quality,level,0.3196,0.2941,0.3459
-efficiency_first,cheapest,quality,% change vs always Yi-34B,-53.4816,-57.3424,-49.4766
-efficiency_first,greedy_tree,quality,level,0.6002,0.5752,0.6258
-efficiency_first,greedy_tree,quality,% change vs always Yi-34B,-12.6504,-16.1755,-9.3801
-efficiency_first,knn,quality,level,0.6152,0.5902,0.639
-efficiency_first,knn,quality,% change vs always Yi-34B,-10.463,-13.6885,-7.3349
-efficiency_first,optimal_tree,quality,level,0.6032,0.5774,0.6288
-efficiency_first,optimal_tree,quality,% change vs always Yi-34B,-12.2129,-15.8122,-8.8481
-efficiency_first,oracle,quality,level,0.8171,0.7996,0.8347
-efficiency_first,oracle,quality,% change vs always Yi-34B,18.9209,15.4889,22.5736
-efficiency_first,always_yi,dollars_per_1k,level,0.1917,0.1871,0.1962
-efficiency_first,best_single,dollars_per_1k,level,0.0738,0.0725,0.0752
-efficiency_first,best_single,dollars_per_1k,% change vs always Yi-34B,-61.4879,-62.1643,-60.8138
-efficiency_first,cheapest,dollars_per_1k,level,0.0463,0.0446,0.0486
-efficiency_first,cheapest,dollars_per_1k,% change vs always Yi-34B,-75.8426,-76.7453,-74.6361
-efficiency_first,greedy_tree,dollars_per_1k,level,0.0887,0.0859,0.0918
-efficiency_first,greedy_tree,dollars_per_1k,% change vs always Yi-34B,-53.748,-55.326,-52.0781
-efficiency_first,knn,dollars_per_1k,level,0.0949,0.092,0.0981
-efficiency_first,knn,dollars_per_1k,% change vs always Yi-34B,-50.4792,-52.0124,-48.8363
-efficiency_first,optimal_tree,dollars_per_1k,level,0.0889,0.086,0.092
-efficiency_first,optimal_tree,dollars_per_1k,% change vs always Yi-34B,-53.6434,-55.2044,-51.964
-efficiency_first,oracle,dollars_per_1k,level,0.0779,0.075,0.081
-efficiency_first,oracle,dollars_per_1k,% change vs always Yi-34B,-59.3404,-60.9161,-57.7474
-efficiency_first,always_yi,kg_co2_per_1k,level,0.0181,0.017,0.0192
-efficiency_first,best_single,kg_co2_per_1k,level,0.0081,0.0079,0.0084
-efficiency_first,best_single,kg_co2_per_1k,% change vs always Yi-34B,-55.089,-57.7113,-52.3473
-efficiency_first,cheapest,kg_co2_per_1k,level,0.006,0.0052,0.007
-efficiency_first,cheapest,kg_co2_per_1k,% change vs always Yi-34B,-66.8685,-71.2495,-60.798
-efficiency_first,greedy_tree,kg_co2_per_1k,level,0.008,0.0072,0.009
-efficiency_first,greedy_tree,kg_co2_per_1k,% change vs always Yi-34B,-56.041,-60.7433,-49.6506
-efficiency_first,knn,kg_co2_per_1k,level,0.0137,0.009,0.0195
-efficiency_first,knn,kg_co2_per_1k,% change vs always Yi-34B,-24.3833,-50.727,7.6496
-efficiency_first,optimal_tree,kg_co2_per_1k,level,0.0078,0.007,0.0088
-efficiency_first,optimal_tree,kg_co2_per_1k,% change vs always Yi-34B,-56.9357,-61.5836,-50.5563
-efficiency_first,oracle,kg_co2_per_1k,level,0.0234,0.0161,0.0311
-efficiency_first,oracle,kg_co2_per_1k,% change vs always Yi-34B,29.1856,-10.3067,73.5224
+monetary_efficiency_first,always_yi,quality,level,0.6871,0.6618,0.7119
+monetary_efficiency_first,best_single,quality,level,0.4589,0.4296,0.4865
+monetary_efficiency_first,best_single,quality,% change vs always Yi-34B,-33.2118,-37.1622,-29.4092
+monetary_efficiency_first,cheapest,quality,level,0.3196,0.2941,0.3459
+monetary_efficiency_first,cheapest,quality,% change vs always Yi-34B,-53.4816,-57.3424,-49.4766
+monetary_efficiency_first,greedy_tree,quality,level,0.6002,0.5752,0.6258
+monetary_efficiency_first,greedy_tree,quality,% change vs always Yi-34B,-12.6504,-16.1755,-9.3801
+monetary_efficiency_first,knn,quality,level,0.6152,0.5902,0.639
+monetary_efficiency_first,knn,quality,% change vs always Yi-34B,-10.463,-13.6885,-7.3349
+monetary_efficiency_first,optimal_tree,quality,level,0.6032,0.5774,0.6288
+monetary_efficiency_first,optimal_tree,quality,% change vs always Yi-34B,-12.2129,-15.8122,-8.8481
+monetary_efficiency_first,oracle,quality,level,0.8171,0.7996,0.8347
+monetary_efficiency_first,oracle,quality,% change vs always Yi-34B,18.9209,15.4889,22.5736
+monetary_efficiency_first,always_yi,dollars_per_1k,level,0.1917,0.1871,0.1962
+monetary_efficiency_first,best_single,dollars_per_1k,level,0.0738,0.0725,0.0752
+monetary_efficiency_first,best_single,dollars_per_1k,% change vs always Yi-34B,-61.4879,-62.1643,-60.8138
+monetary_efficiency_first,cheapest,dollars_per_1k,level,0.0463,0.0446,0.0486
+monetary_efficiency_first,cheapest,dollars_per_1k,% change vs always Yi-34B,-75.8426,-76.7453,-74.6361
+monetary_efficiency_first,greedy_tree,dollars_per_1k,level,0.0887,0.0859,0.0918
+monetary_efficiency_first,greedy_tree,dollars_per_1k,% change vs always Yi-34B,-53.748,-55.326,-52.0781
+monetary_efficiency_first,knn,dollars_per_1k,level,0.0949,0.092,0.0981
+monetary_efficiency_first,knn,dollars_per_1k,% change vs always Yi-34B,-50.4792,-52.0124,-48.8363
+monetary_efficiency_first,optimal_tree,dollars_per_1k,level,0.0889,0.086,0.092
+monetary_efficiency_first,optimal_tree,dollars_per_1k,% change vs always Yi-34B,-53.6434,-55.2044,-51.964
+monetary_efficiency_first,oracle,dollars_per_1k,level,0.0779,0.075,0.081
+monetary_efficiency_first,oracle,dollars_per_1k,% change vs always Yi-34B,-59.3404,-60.9161,-57.7474
+monetary_efficiency_first,always_yi,kg_co2_per_1k,level,0.0181,0.017,0.0192
+monetary_efficiency_first,best_single,kg_co2_per_1k,level,0.0081,0.0079,0.0084
+monetary_efficiency_first,best_single,kg_co2_per_1k,% change vs always Yi-34B,-55.089,-57.7113,-52.3473
+monetary_efficiency_first,cheapest,kg_co2_per_1k,level,0.006,0.0052,0.007
+monetary_efficiency_first,cheapest,kg_co2_per_1k,% change vs always Yi-34B,-66.8685,-71.2495,-60.798
+monetary_efficiency_first,greedy_tree,kg_co2_per_1k,level,0.008,0.0072,0.009
+monetary_efficiency_first,greedy_tree,kg_co2_per_1k,% change vs always Yi-34B,-56.041,-60.7433,-49.6506
+monetary_efficiency_first,knn,kg_co2_per_1k,level,0.0137,0.009,0.0195
+monetary_efficiency_first,knn,kg_co2_per_1k,% change vs always Yi-34B,-24.3833,-50.727,7.6496
+monetary_efficiency_first,optimal_tree,kg_co2_per_1k,level,0.0078,0.007,0.0088
+monetary_efficiency_first,optimal_tree,kg_co2_per_1k,% change vs always Yi-34B,-56.9357,-61.5836,-50.5563
+monetary_efficiency_first,oracle,kg_co2_per_1k,level,0.0234,0.0161,0.0311
+monetary_efficiency_first,oracle,kg_co2_per_1k,% change vs always Yi-34B,29.1856,-10.3067,73.5224
 quality_first,always_yi,quality,level,0.6871,0.6618,0.7119
 quality_first,best_single,quality,level,0.6871,0.6618,0.7119
 quality_first,best_single,quality,% change vs always Yi-34B,0.0,0.0,0.0
@@ -194,3 +155,42 @@ quality_first,optimal_tree,kg_co2_per_1k,level,0.0792,0.0728,0.0858
 quality_first,optimal_tree,kg_co2_per_1k,% change vs always Yi-34B,337.9429,302.2714,377.6709
 quality_first,oracle,kg_co2_per_1k,level,0.0672,0.0525,0.0836
 quality_first,oracle,kg_co2_per_1k,% change vs always Yi-34B,271.5272,191.0558,362.6466
+social_efficiency_first,always_yi,quality,level,0.6871,0.6618,0.7119
+social_efficiency_first,best_single,quality,level,0.6871,0.6618,0.7119
+social_efficiency_first,best_single,quality,% change vs always Yi-34B,0.0,0.0,0.0
+social_efficiency_first,cheapest,quality,level,0.3196,0.2941,0.3459
+social_efficiency_first,cheapest,quality,% change vs always Yi-34B,-53.4816,-57.3424,-49.4766
+social_efficiency_first,greedy_tree,quality,level,0.6583,0.6325,0.6831
+social_efficiency_first,greedy_tree,quality,% change vs always Yi-34B,-4.1925,-7.0172,-1.5062
+social_efficiency_first,knn,quality,level,0.6653,0.6395,0.6896
+social_efficiency_first,knn,quality,% change vs always Yi-34B,-3.1717,-5.8601,-0.6317
+social_efficiency_first,optimal_tree,quality,level,0.6643,0.639,0.6889
+social_efficiency_first,optimal_tree,quality,% change vs always Yi-34B,-3.3175,-6.0871,-0.7461
+social_efficiency_first,oracle,quality,level,0.8379,0.8204,0.855
+social_efficiency_first,oracle,quality,% change vs always Yi-34B,21.9468,18.3166,25.6971
+social_efficiency_first,always_yi,dollars_per_1k,level,0.1917,0.1871,0.1962
+social_efficiency_first,best_single,dollars_per_1k,level,0.1917,0.1871,0.1962
+social_efficiency_first,best_single,dollars_per_1k,% change vs always Yi-34B,0.0,0.0,0.0
+social_efficiency_first,cheapest,dollars_per_1k,level,0.0463,0.0446,0.0486
+social_efficiency_first,cheapest,dollars_per_1k,% change vs always Yi-34B,-75.8426,-76.7453,-74.6361
+social_efficiency_first,greedy_tree,dollars_per_1k,level,0.1161,0.1134,0.1189
+social_efficiency_first,greedy_tree,dollars_per_1k,% change vs always Yi-34B,-39.4441,-40.7355,-38.1848
+social_efficiency_first,knn,dollars_per_1k,level,0.1186,0.1156,0.1217
+social_efficiency_first,knn,dollars_per_1k,% change vs always Yi-34B,-38.1319,-39.4587,-36.7971
+social_efficiency_first,optimal_tree,dollars_per_1k,level,0.1178,0.1152,0.1204
+social_efficiency_first,optimal_tree,dollars_per_1k,% change vs always Yi-34B,-38.5653,-39.8594,-37.3949
+social_efficiency_first,oracle,dollars_per_1k,level,0.0884,0.0846,0.0926
+social_efficiency_first,oracle,dollars_per_1k,% change vs always Yi-34B,-53.8658,-56.0048,-51.7981
+social_efficiency_first,always_yi,kg_co2_per_1k,level,0.0181,0.017,0.0192
+social_efficiency_first,best_single,kg_co2_per_1k,level,0.0181,0.017,0.0192
+social_efficiency_first,best_single,kg_co2_per_1k,% change vs always Yi-34B,0.0,0.0,0.0
+social_efficiency_first,cheapest,kg_co2_per_1k,level,0.006,0.0052,0.007
+social_efficiency_first,cheapest,kg_co2_per_1k,% change vs always Yi-34B,-66.8685,-71.2495,-60.798
+social_efficiency_first,greedy_tree,kg_co2_per_1k,level,0.0095,0.0092,0.0098
+social_efficiency_first,greedy_tree,kg_co2_per_1k,% change vs always Yi-34B,-47.4841,-50.7098,-44.0728
+social_efficiency_first,knn,kg_co2_per_1k,level,0.0133,0.0092,0.0185
+social_efficiency_first,knn,kg_co2_per_1k,% change vs always Yi-34B,-26.3131,-48.2654,1.6884
+social_efficiency_first,optimal_tree,kg_co2_per_1k,level,0.0092,0.0089,0.0095
+social_efficiency_first,optimal_tree,kg_co2_per_1k,% change vs always Yi-34B,-49.1596,-52.2884,-45.8158
+social_efficiency_first,oracle,kg_co2_per_1k,level,0.0385,0.0284,0.0497
+social_efficiency_first,oracle,kg_co2_per_1k,% change vs always Yi-34B,112.7836,56.8102,175.993

@@ -8,7 +8,7 @@ Writes:
   results/bootstrap_reward.csv    RQ2: mean test reward per method, differences, share of oracle gain
   results/bootstrap_outcomes.csv  RQ1: quality, $ and kg CO2 per 1,000 queries, and % change vs always Yi-34B
 
-Run from the repo root after policy_trees.jl:  python bootstrap.py
+Run from the repo root after policy_trees.jl and knn_router.py:  python analysis/bootstrap.py
 """
 import tomllib
 from pathlib import Path
@@ -16,7 +16,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parents[1]   # repo root (this file is in analysis/)
 RESULTS = ROOT / "results"
 N_BOOT = 2000
 REFERENCE_MODEL = "Yi-34B-Chat"   # fixed reference for RQ1, the same in every scenario
@@ -133,7 +133,7 @@ outcome_table = pd.DataFrame(outcome_rows)
 reward_table.round(4).to_csv(RESULTS / "bootstrap_reward.csv", index=False)
 outcome_table.round(4).to_csv(RESULTS / "bootstrap_outcomes.csv", index=False)
 
-# ---------- Short printout of the numbers the report needs first ----------
+# ---------- Printout ----------
 pd.set_option("display.width", 200)
 print("\n===== RQ2: differences in mean test reward (95% interval) =====")
 print(reward_table[reward_table["quantity"].str.startswith("difference")].round(4).to_string(index=False))

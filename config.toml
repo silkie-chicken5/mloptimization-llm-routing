@@ -22,7 +22,8 @@ carbon_price = 41.49                    # $ per metric ton CO2, source: RGGI auc
 
 # ---------- Trade-off scenarios ----------
 # reward = quality - dollar * dollar_cost - carbon * carbon_cost
-# The first three weight both costs equally; carbon_first weights only carbon.
+# The ratio carbon / dollar says how much a dollar of carbon cost counts compared with a dollar of API cost:
+# 1 for the first three, 5 for social_efficiency_first, and carbon_first ignores dollar cost entirely.
 [lambdas.quality_first]                # small: quality dominates
 dollar = 100
 carbon = 100
@@ -31,7 +32,7 @@ carbon = 100
 dollar = 1000
 carbon = 1000
 
-[lambdas.efficiency_first]             # large: cost and carbon matter more
+[lambdas.monetary_efficiency_first]    # large: cost and carbon matter more
 dollar = 3000
 carbon = 3000
 
@@ -39,7 +40,7 @@ carbon = 3000
 dollar = 0
 carbon = 100000
 
-[lambdas.carbon_realistic]             # carbon priced near EPA's social cost of carbon (~$190-240/t)
+[lambdas.social_efficiency_first]      # carbon priced near EPA's social cost of carbon (~$190-240/t)
 dollar = 1000
 carbon = 5000
 
@@ -54,6 +55,3 @@ minbucket = [5, 8, 10, 15, 20, 25]               # min leaf size, tuned on valid
 [sweep]
 joint = [10, 30, 100, 300, 1000, 2000, 3000, 5000, 10000, 30000]       # lambda_dollar = lambda_carbon
 carbon_only = [1000, 3000, 10000, 30000, 100000, 300000, 1000000]      # lambda_dollar = 0
-
-
-# ---------- Model lookup table ----------

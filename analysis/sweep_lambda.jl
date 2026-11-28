@@ -1,41 +1,34 @@
-"""Sweep lambda and record quality, dollars and CO2 of each method's picks on val and test, for the tradeoff plots."""
+# Lambda sweep for the tradeoff plots: for each lambda in [sweep] in config.toml, fit the trees
+# and record the quality, dollars and CO2 of each method's picks on the val and test sets.
+# Lambdas are fixed inputs here (not tuned); for each one, the trees' depth and minbucket are
+# tuned on val exactly as in policy_trees.jl.
+#
+# Writes results/lambda_sweep.csv, which make_plots.py reads.
+#
+# Run from the repo root:  julia +1.11.6/IAI/3.2.2 --project=. analysis/sweep_lambda.jl
 
 # ------------------- Setup -------------------
-# run with julia +1.11.6/IAI/3.2.2 --project=. sweep_lambda.jl
-# Lambdas come from [sweep] in config.toml and are fixed inputs (not tuned).
-# For each lambda, the trees' depth/minbucket are tuned on val exactly as in policy_trees.jl.
 using CSV, DataFrames, TOML, Statistics, CategoricalArrays
 
-root = @__DIR__
-include(joinpath(root, "baselines.jl"))
+root = dirname(@__DIR__)
+include(joinpath(@__DIR__, "baselines.jl"))
 cfg = TOML.parsefile(joinpath(root, "config.toml"))
 
-prompts = CSV.read(joinpath(root, "data", "processed", "prompts.csv"), DataFrame)
-pairs = CSV.read(joinpath(root, "data", "processed", "pairs.csv"), DataFrame;
-                 select = [:sample_id, :model, :quality, :cost, :wh, :carbon_cost])
+data = load_data(root)
+prompts, X, model_names = data.prompts, data.X, data.model_names
+quality_of, dollars_of, carbon_of, wh_of = data.quality_of, data.dollars_of, data.carbon_of, data.wh_of
 
 train, val = prompts.split .== "train", prompts.split .== "val"
 test_rows = findall(prompts.split .== "test")
 
-X = select(prompts, Not([:sample_id, :split]))
-X.task = categorical(X.task)
-
-# prompts x models outcome matrices, rows in prompts.csv order
-pairs.model_short = short_name.(pairs.model)
-model_names = sort(unique(pairs.model_short))
-quality_of = outcome_matrix(pairs, prompts.sample_id, :quality, model_names)
-dollars_of = outcome_matrix(pairs, prompts.sample_id, :cost, model_names)
-carbon_of  = outcome_matrix(pairs, prompts.sample_id, :carbon_cost, model_names)
-wh_of      = outcome_matrix(pairs, prompts.sample_id, :wh, model_names)
-
-# Same reward as process_data.py: quality - lambda_dollar * dollars - lambda_carbon * carbon
+"Reward table for one lambda pair, same formula as process_data.py: quality - lambda_dollar * dollars - lambda_carbon * carbon."
 reward_table(ld, lc) = DataFrame(quality_of .- ld .* dollars_of .- lc .* carbon_of, model_names)
 
 # Rows each split's metrics are reported on.
 # val: use these curves to CHOOSE lambdas. test: report results for lambdas chosen ahead of time.
 eval_rows = Dict("val" => findall(val), "test" => test_rows)
 
-# Quality, $ per 1k queries and kg CO2 per 1k queries of a set of picks for the given rows
+"Quality, dollars per 1,000 queries and kg CO2 per 1,000 queries when each of `rows` goes to its model in `picks`."
 function outcomes(picks, rows)
     wh = picked_mean(wh_of, rows, picks, model_names)
     return (quality = picked_mean(quality_of, rows, picks, model_names),
@@ -43,7 +36,7 @@ function outcomes(picks, rows)
             kg_co2_per_1k = wh / 1000 * cfg["grid_intensity"] * 1000)  # Wh -> kWh -> kg CO2, per 1,000 queries
 end
 
-# Named scenario (from [lambdas] in config.toml) at a given lambda pair, or "" if none
+"Name of the [lambdas] scenario in config.toml with this lambda pair, or \"\" if there isn't one."
 scenario_at(ld, lc) = something(findfirst(l -> l["dollar"] == ld && l["carbon"] == lc, cfg["lambdas"]), "")
 
 out = DataFrame()
@@ -55,9 +48,10 @@ for (split, rows) in eval_rows, m in model_names
                 reward = missing, outcomes(fill(m, length(rows)), rows)...); promote = true)
 end
 
+# Every (sweep name, lambda_dollar, lambda_carbon) to run
 sweeps = vcat([("joint", l, l) for l in cfg["sweep"]["joint"]],
               [("carbon_only", 0, l) for l in cfg["sweep"]["carbon_only"]])
-# named scenarios that fall on neither sweep (e.g. carbon_realistic) are run too, so they can be plotted
+# Named scenarios that fall on neither sweep (e.g. social_efficiency_first) are run too, so they can be plotted
 on_sweep = Set((ld, lc) for (_, ld, lc) in sweeps)
 for (name, l) in sort(collect(cfg["lambdas"]), by = first)
     (l["dollar"], l["carbon"]) in on_sweep || push!(sweeps, ("off_sweep", l["dollar"], l["carbon"]))
@@ -86,7 +80,7 @@ for (sweep, ld, lc) in sweeps
                         reward = picked_mean(Rm, rows, picks, model_names),
                         outcomes(picks, rows)...); promote = true)
         end
-        # sanity check: tree picks reproduce IAI's own reward on these rows
+        # Sanity check: tree picks reproduce IAI's own reward on these rows
         @assert abs(picked_mean(Rm, rows, tree_picks(opt.lnr, X[rows, :]), model_names) -
                     avg_reward(opt.lnr, X[rows, :], R[rows, :])) < 1e-9
     end

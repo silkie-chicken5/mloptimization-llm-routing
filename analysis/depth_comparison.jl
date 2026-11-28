@@ -1,35 +1,30 @@
-# Optimal vs greedy policy trees at each fixed depth: test reward, with a paired bootstrap
-# interval on the difference, plus tree size.
-# Run from the repo root: julia +1.11.6/IAI/3.2.2 depth_comparison.jl
+# Optimal vs greedy policy trees at each fixed depth: test reward, tree size, and a paired
+# bootstrap 95% interval on the optimal minus greedy difference.
+#
+# Writes results/depth_comparison.csv and results/depth_differences.csv, which make_plots.py reads.
+#
+# Run from the repo root:  julia +1.11.6/IAI/3.2.2 --project=. analysis/depth_comparison.jl
 using CSV, DataFrames, TOML, Statistics, CategoricalArrays, Random
 
-root = @__DIR__
-include(joinpath(root, "baselines.jl"))
+root = dirname(@__DIR__)
+include(joinpath(@__DIR__, "baselines.jl"))
 cfg = TOML.parsefile(joinpath(root, "config.toml"))
 
 DEPTHS = 1:5
 N_BOOT = 2000
-SCENARIOS = ["balanced", "efficiency_first", "carbon_realistic"]   # add more if time allows
+SCENARIOS = ["balanced", "monetary_efficiency_first", "social_efficiency_first"]   # add more if time allows
 
 # ------------------- Data -------------------
-prompts = CSV.read(joinpath(root, "data", "processed", "prompts.csv"), DataFrame)
-pairs = CSV.read(joinpath(root, "data", "processed", "pairs.csv"), DataFrame;
-                 select = [:sample_id, :model, :quality, :cost, :carbon_cost])
+data = load_data(root)
+prompts, X, model_names = data.prompts, data.X, data.model_names
+quality_of, dollars_of, carbon_of = data.quality_of, data.dollars_of, data.carbon_of
 
 train, val = prompts.split .== "train", prompts.split .== "val"
 test_rows = findall(prompts.split .== "test")
 
-X = select(prompts, Not([:sample_id, :split]))
-X.task = categorical(X.task)
-
-pairs.model_short = short_name.(pairs.model)
-model_names = sort(unique(pairs.model_short))
-quality_of = outcome_matrix(pairs, prompts.sample_id, :quality, model_names)
-dollars_of = outcome_matrix(pairs, prompts.sample_id, :cost, model_names)
-carbon_of  = outcome_matrix(pairs, prompts.sample_id, :carbon_cost, model_names)
-
 # ------------------- Bootstrap draws -------------------
-# Resample test prompts with replacement within each task; the same draws are used everywhere
+# Resample test prompts with replacement within each task.
+# The same draws are reused for every scenario and depth, so the comparisons are paired.
 rng = MersenneTwister(cfg["seed"])
 test_tasks = prompts.task[test_rows]
 draws = Matrix{Int}(undef, N_BOOT, length(test_rows))
@@ -38,7 +33,7 @@ for task in unique(test_tasks)
     draws[:, cols] = rand(rng, cols, N_BOOT, length(cols))
 end
 
-# Reward of each test prompt under a set of picks (one pick per test row)
+"Reward of each test prompt when it goes to its model in `picks` (one pick per test row, in test_rows order)."
 function per_prompt_reward(R, picks)
     col = Dict(name => j for (j, name) in enumerate(names(R)))
     M = Matrix(R)
