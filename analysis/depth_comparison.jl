@@ -12,7 +12,7 @@ cfg = TOML.parsefile(joinpath(root, "config.toml"))
 
 DEPTHS = 1:5
 N_BOOT = 2000
-SCENARIOS = ["balanced", "monetary_efficiency_first", "social_efficiency_first"]   # add more if time allows
+SCENARIOS = ["quality_first", "balanced", "monetary_efficiency_first", "social_efficiency_first", "carbon_first"]
 
 # ------------------- Data -------------------
 data = load_data(root)
@@ -63,7 +63,8 @@ for scenario in SCENARIOS
                 train = avg_reward(best.lnr, X[train, :], R[train, :]),
                 val = best.score,
                 test = mean(rewards),
-                leaves = (IAI.get_num_nodes(best.lnr) + 1) ÷ 2,          # a binary tree with L leaves has 2L - 1 nodes
+                leaves = (IAI.get_num_nodes(best.lnr) + 1) ÷ 2,  # a binary tree with L leaves has 2L - 1 nodes
+                leaves_merged = merged_leaf_count(best.lnr),
                 models_used_on_test = length(unique(picks)),
             ))
         end

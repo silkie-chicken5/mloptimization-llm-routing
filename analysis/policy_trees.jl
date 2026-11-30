@@ -124,6 +124,9 @@ for scenario in scenarios
         end
     end
 
+    println("leaves (raw / merged): optimal $(merged_leaf_count(opt.lnr) |> m -> "$((IAI.get_num_nodes(opt.lnr) + 1) ÷ 2) / $m"), ",
+        "greedy $((IAI.get_num_nodes(greedy.lnr) + 1) ÷ 2) / $(merged_leaf_count(greedy.lnr))")
+
     # Interactive tree diagrams you can open in a browser
     IAI.write_html(joinpath(root, "results", "tree_$scenario.html"), opt.lnr)
     IAI.write_html(joinpath(root, "results", "greedy_tree_$scenario.html"), greedy.lnr)

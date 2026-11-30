@@ -305,7 +305,7 @@ def plot_depth():
         for method, color, label in [("optimal_tree", BLUE, "Optimal tree"), ("greedy_tree", ORANGE, "Greedy tree")]:
             m = r[r["method"] == method].sort_values("depth")
             axes[0, c].plot(m["depth"], m["test"], marker="o", color=color, label=label)
-            axes[1, c].plot(m["leaves"], m["test"], marker="o", color=color, label=label)
+            axes[1, c].plot(m["leaves_merged"], m["test"], marker="o", color=color, label=label)
 
         d = diffs[diffs["scenario"] == scenario].sort_values("depth")
         below = (d["optimal_minus_greedy"] - d["ci_low"]).clip(lower=0)

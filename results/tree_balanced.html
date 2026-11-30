@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" id="html-TLvk1SSu">
+<html lang="en" id="html-reqIhe72">
   <head>
     <meta charset="utf-8">
 
@@ -193,7 +193,7 @@ select {
     <style>
       html,
       body,
-      #treevis-TLvk1SSu {
+      #treevis-reqIhe72 {
           
       }
     </style>
@@ -204,17 +204,17 @@ select {
       
       <div class="mainarea">
         <div class="button-row">
-              <button id="collapse-TLvk1SSu">Collapse</button>
-    <button id="expand-TLvk1SSu">Expand</button>
-    <button id="savepng-TLvk1SSu">Save PNG</button>
-    <button id="savehtml-TLvk1SSu">Save HTML</button>
+              <button id="collapse-reqIhe72">Collapse</button>
+    <button id="expand-reqIhe72">Expand</button>
+    <button id="savepng-reqIhe72">Save PNG</button>
+    <button id="savehtml-reqIhe72">Save HTML</button>
     
 
         </div>
         <div class="button-row">
           
         </div>
-        <div id="treevis-TLvk1SSu"></div>
+        <div id="treevis-reqIhe72"></div>
       </div>
     </div>
 
@@ -5937,13 +5937,13 @@ var updateTargetQuestion = function (i, info) {
   if (info.question === undefined) {
     loadtree(info);
     while (i <= 0) {
-      $('#target-question-TLvk1SSu-' + i).hide();
+      $('#target-question-reqIhe72-' + i).hide();
       i = i + 1;
     }
   } else {
-    $('#target-question-TLvk1SSu-' + i).show();
-    $('#target-question-label-TLvk1SSu-' + i).html(info.question);
-    var nextTargetQuestion = $('#target-question-select-TLvk1SSu-' + i);
+    $('#target-question-reqIhe72-' + i).show();
+    $('#target-question-label-reqIhe72-' + i).html(info.question);
+    var nextTargetQuestion = $('#target-question-select-reqIhe72-' + i);
     nextTargetQuestion.find('option').remove().end();
     info.responses.forEach(function (r) {
       nextTargetQuestion.append('<option>' + r.answer + '</option>');
@@ -5954,11 +5954,11 @@ var updateTargetQuestion = function (i, info) {
 }
 
 var changeHandler = function () {
-  var cur_i = parseInt(this.getAttribute('id').split('select-TLvk1SSu-')[1]);
+  var cur_i = parseInt(this.getAttribute('id').split('select-reqIhe72-')[1]);
 
   var info = treeinfo;
   for (var i = 1; i <= cur_i; i++) {
-    response = $('#target-question-select-TLvk1SSu-' + i).val();
+    response = $('#target-question-select-reqIhe72-' + i).val();
     info = info.responses.find(function (r) {
         return r.answer == response;
     });
@@ -5968,32 +5968,32 @@ var changeHandler = function () {
   updateTargetQuestion(cur_i + 1, info);
 }
 
-$('.target-question-TLvk1SSu').change(changeHandler);
+$('.target-question-reqIhe72').change(changeHandler);
 
 var loadtree = function (info) {
-  tree = new Tree(info, document.querySelector('#treevis-TLvk1SSu'))
+  tree = new Tree(info, document.querySelector('#treevis-reqIhe72'))
 };
 updateTargetQuestion(1, treeinfo);
 
 
         // Assign handlers to buttons
-            d3.selectAll("#collapse-TLvk1SSu").on('click', function(d) {
+            d3.selectAll("#collapse-reqIhe72").on('click', function(d) {
       collapseChildren(tree.root, true);
       tree.update(tree.root);
     });
-    d3.selectAll("#expand-TLvk1SSu").on('click', function(d) {
+    d3.selectAll("#expand-reqIhe72").on('click', function(d) {
       expandChildren(tree.root, true);
       tree.update(tree.root);
     });
-    d3.selectAll("#savepng-TLvk1SSu").on('click', function(d) {
-      saveSvgAsPng(document.querySelector('#treevis-TLvk1SSu svg'),
+    d3.selectAll("#savepng-reqIhe72").on('click', function(d) {
+      saveSvgAsPng(document.querySelector('#treevis-reqIhe72 svg'),
                    "tree-" + new Date().toISOString() + ".png");
     });
-    d3.selectAll("#savehtml-TLvk1SSu").on('click', function(d) {
-      var root = document.getElementById("html-TLvk1SSu");
+    d3.selectAll("#savehtml-reqIhe72").on('click', function(d) {
+      var root = document.getElementById("html-reqIhe72");
       if (!root) {
         // In jupyter, the root html element doesn't exist
-        root = document.getElementById("treevis-TLvk1SSu");
+        root = document.getElementById("treevis-reqIhe72");
         root = root.parentNode.parentNode;
       }
 

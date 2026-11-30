@@ -136,3 +136,27 @@ function tune_tree(X, R, train, val, cfg; localsearch, depths = cfg["tree"]["max
     end
     return best
 end
+
+"""
+Collapse a policy tree: if both sides of a split send every prompt to the same model,
+the split does nothing, so count that subtree as one leaf.
+Returns (model, leaves). `model` is the single model the subtree sends prompts to,
+or `nothing` if it uses more than one.
+"""
+function collapse(lnr, node)
+    if IAI.is_leaf(lnr, node)
+        model = IAI.get_policy_treatment_rank(lnr, node)[1]   # the model this leaf prescribes
+        return (model, 1)
+    end
+
+    lower_model, lower_leaves = collapse(lnr, IAI.get_lower_child(lnr, node))
+    upper_model, upper_leaves = collapse(lnr, IAI.get_upper_child(lnr, node))
+
+    if lower_model !== nothing && lower_model == upper_model
+        return (lower_model, 1)
+    end
+    return (nothing, lower_leaves + upper_leaves)
+end
+
+"Number of leaves after merging splits that don't change the prescribed model."
+merged_leaf_count(lnr) = collapse(lnr, 1)[2]   # node 1 is the root

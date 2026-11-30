@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" id="html-Y59tx9F3">
+<html lang="en" id="html-ktHyDCN4">
   <head>
     <meta charset="utf-8">
 
@@ -193,7 +193,7 @@ select {
     <style>
       html,
       body,
-      #treevis-Y59tx9F3 {
+      #treevis-ktHyDCN4 {
           
       }
     </style>
@@ -204,17 +204,17 @@ select {
       
       <div class="mainarea">
         <div class="button-row">
-              <button id="collapse-Y59tx9F3">Collapse</button>
-    <button id="expand-Y59tx9F3">Expand</button>
-    <button id="savepng-Y59tx9F3">Save PNG</button>
-    <button id="savehtml-Y59tx9F3">Save HTML</button>
+              <button id="collapse-ktHyDCN4">Collapse</button>
+    <button id="expand-ktHyDCN4">Expand</button>
+    <button id="savepng-ktHyDCN4">Save PNG</button>
+    <button id="savehtml-ktHyDCN4">Save HTML</button>
     
 
         </div>
         <div class="button-row">
           
         </div>
-        <div id="treevis-Y59tx9F3"></div>
+        <div id="treevis-ktHyDCN4"></div>
       </div>
     </div>
 
@@ -3857,13 +3857,13 @@ var updateTargetQuestion = function (i, info) {
   if (info.question === undefined) {
     loadtree(info);
     while (i <= 0) {
-      $('#target-question-Y59tx9F3-' + i).hide();
+      $('#target-question-ktHyDCN4-' + i).hide();
       i = i + 1;
     }
   } else {
-    $('#target-question-Y59tx9F3-' + i).show();
-    $('#target-question-label-Y59tx9F3-' + i).html(info.question);
-    var nextTargetQuestion = $('#target-question-select-Y59tx9F3-' + i);
+    $('#target-question-ktHyDCN4-' + i).show();
+    $('#target-question-label-ktHyDCN4-' + i).html(info.question);
+    var nextTargetQuestion = $('#target-question-select-ktHyDCN4-' + i);
     nextTargetQuestion.find('option').remove().end();
     info.responses.forEach(function (r) {
       nextTargetQuestion.append('<option>' + r.answer + '</option>');
@@ -3874,11 +3874,11 @@ var updateTargetQuestion = function (i, info) {
 }
 
 var changeHandler = function () {
-  var cur_i = parseInt(this.getAttribute('id').split('select-Y59tx9F3-')[1]);
+  var cur_i = parseInt(this.getAttribute('id').split('select-ktHyDCN4-')[1]);
 
   var info = treeinfo;
   for (var i = 1; i <= cur_i; i++) {
-    response = $('#target-question-select-Y59tx9F3-' + i).val();
+    response = $('#target-question-select-ktHyDCN4-' + i).val();
     info = info.responses.find(function (r) {
         return r.answer == response;
     });
@@ -3888,32 +3888,32 @@ var changeHandler = function () {
   updateTargetQuestion(cur_i + 1, info);
 }
 
-$('.target-question-Y59tx9F3').change(changeHandler);
+$('.target-question-ktHyDCN4').change(changeHandler);
 
 var loadtree = function (info) {
-  tree = new Tree(info, document.querySelector('#treevis-Y59tx9F3'))
+  tree = new Tree(info, document.querySelector('#treevis-ktHyDCN4'))
 };
 updateTargetQuestion(1, treeinfo);
 
 
         // Assign handlers to buttons
-            d3.selectAll("#collapse-Y59tx9F3").on('click', function(d) {
+            d3.selectAll("#collapse-ktHyDCN4").on('click', function(d) {
       collapseChildren(tree.root, true);
       tree.update(tree.root);
     });
-    d3.selectAll("#expand-Y59tx9F3").on('click', function(d) {
+    d3.selectAll("#expand-ktHyDCN4").on('click', function(d) {
       expandChildren(tree.root, true);
       tree.update(tree.root);
     });
-    d3.selectAll("#savepng-Y59tx9F3").on('click', function(d) {
-      saveSvgAsPng(document.querySelector('#treevis-Y59tx9F3 svg'),
+    d3.selectAll("#savepng-ktHyDCN4").on('click', function(d) {
+      saveSvgAsPng(document.querySelector('#treevis-ktHyDCN4 svg'),
                    "tree-" + new Date().toISOString() + ".png");
     });
-    d3.selectAll("#savehtml-Y59tx9F3").on('click', function(d) {
-      var root = document.getElementById("html-Y59tx9F3");
+    d3.selectAll("#savehtml-ktHyDCN4").on('click', function(d) {
+      var root = document.getElementById("html-ktHyDCN4");
       if (!root) {
         // In jupyter, the root html element doesn't exist
-        root = document.getElementById("treevis-Y59tx9F3");
+        root = document.getElementById("treevis-ktHyDCN4");
         root = root.parentNode.parentNode;
       }
 
